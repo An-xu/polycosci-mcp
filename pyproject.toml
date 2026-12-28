@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "polycosci"
+version = "0.1.0"
+description = "MCP server that lets an LLM agent search for polymers and test them with all-atom MD"
+requires-python = ">=3.11,<3.15"
+dependencies = [
+    # tested together; newer mcp, torch, and torch-geometric releases break the server or the GNN
+    "mcp==1.27.2",
+    "torch==2.11.0",
+    "torch-geometric==2.7.0",
+    "rdkit==2026.3.1",
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+    "paramiko>=3.0",
+    "cryptography",
+    "numpy",
+    "pandas",
+    "scipy",
+    "openpyxl>=3.0",
+]
+
+# enough to start server.py, which installs the other packages in the background
+[dependency-groups]
+start = ["mcp==1.27.2", "pydantic>=2.0", "pyyaml>=6.0"]
+
+[tool.setuptools.packages.find]
+where = ["polycosci/src"]
+
+[tool.setuptools.package-data]
+polycosci = ["governance/*.md"]
+
+# on Linux, the CPU build of torch, which is much smaller than the default one
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

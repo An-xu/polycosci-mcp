@@ -1,0 +1,35 @@
+{
+  "name": "polycosci-mcp",
+  "description": "MCP server for polymer discovery with an LLM agent, a GNN, and MD",
+  "owner": {
+    "name": "An-xu"
+  },
+  "plugins": [
+    {
+      "name": "polycosci",
+      "source": "./",
+      "version": "0.1.0",
+      "description": "Search for polymers and rank them with a graph neural network (GNN) trained on MD data",
+      "homepage": "https://github.com/An-xu/polycosci-mcp",
+      "mcpServers": {
+        "polycosci": {
+          "command": "uv",
+          "args": [
+            "run", "--directory", "${CLAUDE_PLUGIN_ROOT}", "--frozen", "--only-group", "start", "server.py"
+          ],
+          "env": {
+            "POLYCOSCI_LIBRARY": "${user_config.library}"
+          }
+        }
+      },
+      "userConfig": {
+        "library": {
+          "type": "file",
+          "title": "Polymer library",
+          "description": "PI1M.csv, or your own CSV file with a column named smiles. Leave it empty for the demo.",
+          "default": ""
+        }
+      }
+    }
+  ]
+}

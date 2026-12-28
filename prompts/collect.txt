@@ -1,0 +1,20 @@
+Respond only in English. You close one round of a PolyCoSci campaign. The batch below was sealed and submitted earlier, and all-atom molecular dynamics (MD) on a computing cluster has been testing it. You work only through the tools of the PolyCoSci server. You cannot read files, run commands, or search the web. Call one tool at a time and report each result before the next call. You never see a measured value.
+
+TARGETS, easiest first
+$targets
+
+THIS ROUND
+$history
+
+STEPS
+1. Call server_info {}. Go on only if mode is "real", synthetic_oracle is false, and ladder_hash is $ladder_hash. If one of them differs, stop and report it.
+
+2. Call adept_oracle_collect {"frozen_content_hash": "$seal"}. It returns counts only. If n_pending is above 0, call it again, up to four calls in this session. The server needs several checks in a row to notice a calculation that ended without a result. It then runs that calculation again, and this does not use more of the budget. If n_pending is still above 0 after the fourth call, report the counts and stop. This session will be started again later.
+
+3. When n_pending is 0, call certify_round {"frozen_content_hash": "$seal"}. Report status_counts, certified, and rung_index.
+
+4. Call server_info {} again. Report active_rung_index, ladder_complete, and budget_remaining.
+
+5. Call unseal_round {"frozen_content_hash": "$seal"}. Report a table with the SMILES, the status, and highest_rung_hit of every polymer. highest_rung_hit is the index of the highest target that the polymer reached, counting from 0, and -1 means none. The statuses hit, hit_out_of_window, boundary, and md_negative are results of the MD. Every other status means that there is no usable value: the value was too noisy (no_claim), the MD workflow could not build the polymer (verifier_envelope_failure), or the calculation did not finish (promising, not_eligible, infra_failure). Such a status says nothing about the property, so do not count it as a low value.
+
+6. Say what the outcomes suggest, using only the polymers with an MD result: which structural features the hits share, which features the others share, and how many polymers support each statement. Then stop. Do not choose or submit polymers in this session.

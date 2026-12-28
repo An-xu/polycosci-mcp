@@ -1,0 +1,45 @@
+{
+  "manifest_version": "0.4",
+  "name": "polycosci",
+  "display_name": "PolyCoSci",
+  "version": "0.1.0",
+  "description": "Search for polymers and rank them with a graph neural network (GNN) trained on MD data",
+  "long_description": "Without a library, the server is a demo with six polymers and made-up property values. With PI1M or your own list of polymers, it finds chemical families and ranks their polymers with the GNN. To test polymers with all-atom molecular dynamics on your own cluster, follow the README on GitHub.",
+  "author": {
+    "name": "An-xu",
+    "url": "https://github.com/An-xu"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/An-xu/polycosci-mcp.git"
+  },
+  "homepage": "https://github.com/An-xu/polycosci-mcp",
+  "documentation": "https://github.com/An-xu/polycosci-mcp#readme",
+  "server": {
+    "type": "uv",
+    "entry_point": "server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": ["run", "--directory", "${__dirname}", "server.py"],
+      "env": {
+        "POLYCOSCI_LIBRARY": "${user_config.library}"
+      }
+    }
+  },
+  "tools_generated": true,
+  "user_config": {
+    "library": {
+      "type": "file",
+      "title": "Polymer library",
+      "description": "PI1M.csv, or your own CSV file with a column named smiles. Leave it empty for the demo.",
+      "required": false,
+      "default": ""
+    }
+  },
+  "compatibility": {
+    "platforms": ["darwin", "linux"],
+    "runtimes": {
+      "python": ">=3.11,<3.15"
+    }
+  }
+}

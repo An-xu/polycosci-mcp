@@ -1,0 +1,31 @@
+# Copy this file to default.yaml and edit the copy. Only real MD runs need the adept block.
+
+adept:
+  # login: with a key (leave ssh_password_file out) or with sshpass and a file that holds the password
+  ssh_host: "cluster.example.edu"
+  ssh_user: "YOUR_USERNAME"
+  # ssh_password_file: "~/.ssh/cluster_pass"
+
+  # your copy of external/ADEPT on the cluster
+  remote_adept_dir: "/path/to/ADEPT"
+  submit_script: "submit.sh"
+  charge_method: "GASTEIGER"
+
+  # Sun Grid Engine queue, parallel environment, and cores for one MD job
+  sge_queue: "hpc"
+  sge_pe: "mpi-48"
+  sge_slots: 48
+  # sge_extra_args: ["-l", "h=!(badnode1|badnode2)"]   # extra qsub options, for example to avoid nodes
+
+  poll_interval_seconds: 3600
+  max_poll_hours: 168
+  # a cell that fails is packed again, up to this many attempts in total, and uses one unit of the budget
+  max_resubmit_attempts: 3
+
+polygraphmt:
+  # paths are relative to this file
+  model_dir: "../../external/PolyGraphMT/models"
+  src_dir: "../../external/PolyGraphMT/src"
+  device: "cpu"
+  targets: ["tc", "tg"]
+  fidelity: "exp"   # used for other predictions; gnn_screen always ranks with the MD-trained output
